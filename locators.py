@@ -1,0 +1,31 @@
+from selenium.webdriver.common.by import By
+
+class AuthLocators:
+    LOGIN_BUTTON_MAIN = (By.XPATH, ".//button[text()='Войти в аккаунт']")
+    PERSONAL_ACCOUNT_BUTTON = (By.XPATH, ".//p[text()='Личный Кабинет']")
+    REGISTER_LINK = (By.XPATH, ".//a[text()='Зарегистрироваться']")
+    LOGIN_LINK_ON_REGISTER_PAGE = (By.XPATH, ".//a[text()='Войти']")
+    FORGOT_PASSWORD_LINK = (By.XPATH, ".//a[text()='Восстановить пароль']")
+    LOGIN_LINK_ON_FORGOT_PAGE = (By.XPATH, ".//a[text()='Войти']")
+    NAME_INPUT = (By.XPATH, ".//label[text()='Имя']/following-sibling::input")
+    EMAIL_INPUT = (By.XPATH, ".//label[text()='Email']/following-sibling::input")
+    PASSWORD_INPUT = (By.XPATH, ".//input[@type='password']")
+    REGISTER_BUTTON = (By.XPATH, ".//button[text()='Зарегистрироваться']")
+    LOGIN_BUTTON = (By.XPATH, ".//button[text()='Войти']")
+    PASSWORD_ERROR = (By.XPATH, ".//p[text()='Некорректный пароль']")
+
+class MainPageLocators:
+    CONSTRUCTOR_BUTTON = (By.XPATH, ".//p[text()='Конструктор']")
+    LOGO = (By.XPATH, ".//div[@class='AppHeader_header__logo']")
+    PLACE_ORDER_BUTTON = (By.XPATH, ".//button[text()='Оформить заказ']")
+
+class ProfileLocators:
+    PROFILE_LINK = (By.XPATH, ".//a[text()='Профиль']")
+    LOGOUT_BUTTON = (By.XPATH, ".//button[text()='Выход']")
+    CONSTRUCTOR_LINK = (By.XPATH, ".//p[text()='Конструктор']")
+
+class ConstructorLocators:
+    BUNS_SECTION = (By.XPATH, ".//span[text()='Булки']/parent::div")
+    SAUCES_SECTION = (By.XPATH, ".//span[text()='Соусы']/parent::div")
+    FILLINGS_SECTION = (By.XPATH, ".//span[text()='Начинки']/parent::div")
+    ACTIVE_TAB = (By.XPATH, ".//div[contains(@class, 'tab_tab_type_current')]")
