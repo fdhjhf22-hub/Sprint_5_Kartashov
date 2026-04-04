@@ -1,9 +1,10 @@
 import random
 import string
+import time
 
 def generate_email():
-    digits = ''.join(random.choices(string.digits, k=3))
-    return f"test_testov_5_{digits}@yandex.ru"
+    timestamp = int(time.time() * 1000)
+    return f"test_testov_5_{timestamp}@yandex.ru"
 
 def generate_password():
     return ''.join(random.choices(string.ascii_letters + string.digits, k=6))

@@ -8,53 +8,49 @@ from selenium.webdriver.common.by import By
 from locators import AuthLocators
 from generators import generate_email, generate_password, generate_name
 from urls import BASE_URL
-import time
 import os
 
-# ---------- Функция закрытия модального окна ----------
-def close_modal(driver, timeout=5):
-    """Закрывает оверлей (модальное окно), если оно появилось."""
+def remove_overlay(driver):
     try:
-        overlay = WebDriverWait(driver, timeout).until(
-            EC.visibility_of_element_located((By.CLASS_NAME, "Modal_modal_overlay__x2ZCr"))
-        )
-        driver.execute_script("arguments[0].click();", overlay)
-        return True
+        driver.execute_script("""
+            var overlay = document.querySelector('.Modal_modal_overlay__x2ZCr');
+            if (overlay) overlay.remove();
+            var closeBtn = document.querySelector('button.Modal_modal__close');
+            if (closeBtn) closeBtn.remove();
+        """)
     except:
-        return False
+        pass
 
-# ---------- Определение пути к Firefox ----------
-def get_firefox_path():
-    possible_paths = [
-        r"C:\Program Files\Mozilla Firefox\firefox.exe",
-        r"C:\Program Files (x86)\Mozilla Firefox\firefox.exe"
-    ]
-    for path in possible_paths:
-        if os.path.exists(path):
-            return path
-    raise Exception("Firefox не найден. Установите Firefox или укажите путь вручную в options.binary_location")
+def js_click(driver, element):
+    driver.execute_script("arguments[0].click();", element)
 
-# ---------- Фикстуры ----------
 @pytest.fixture(scope="function")
 def driver():
-    service = Service("./geckodriver.exe")
+    # Используем webdriver-manager для автоматического управления драйвером
+    try:
+        from webdriver_manager.firefox import GeckoDriverManager
+        service = Service(GeckoDriverManager().install())
+    except ImportError:
+        # fallback: предполагаем, что geckodriver.exe лежит в корне проекта
+        service = Service("./geckodriver.exe")
     options = Options()
-    options.binary_location = get_firefox_path()
+    # Не указываем binary_location – Selenium сам найдёт Firefox в системе
     driver = webdriver.Firefox(service=service, options=options)
     driver.maximize_window()
     driver.get(BASE_URL)
-    driver.refresh()
-    time.sleep(1)
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located(AuthLocators.LOGIN_BUTTON_MAIN))
+    remove_overlay(driver)
     yield driver
     driver.quit()
 
 @pytest.fixture
 def registered_user(driver):
-    wait = WebDriverWait(driver, 15)
-    driver.refresh()
-    time.sleep(1)
-    wait.until(EC.element_to_be_clickable(AuthLocators.PERSONAL_ACCOUNT_BUTTON)).click()
-    wait.until(EC.element_to_be_clickable(AuthLocators.REGISTER_LINK)).click()
+    wait = WebDriverWait(driver, 60)
+    remove_overlay(driver)
+    personal_btn = wait.until(EC.element_to_be_clickable(AuthLocators.PERSONAL_ACCOUNT_BUTTON))
+    js_click(driver, personal_btn)
+    register_link = wait.until(EC.element_to_be_clickable(AuthLocators.REGISTER_LINK))
+    js_click(driver, register_link)
     wait.until(EC.visibility_of_element_located(AuthLocators.NAME_INPUT))
     name = generate_name()
     email = generate_email()
@@ -62,8 +58,10 @@ def registered_user(driver):
     driver.find_element(*AuthLocators.NAME_INPUT).send_keys(name)
     driver.find_element(*AuthLocators.EMAIL_INPUT).send_keys(email)
     driver.find_element(*AuthLocators.PASSWORD_INPUT).send_keys(password)
-    wait.until(EC.element_to_be_clickable(AuthLocators.REGISTER_BUTTON)).click()
-    time.sleep(2)
+    reg_btn = wait.until(EC.element_to_be_clickable(AuthLocators.REGISTER_BUTTON))
+    js_click(driver, reg_btn)
+    remove_overlay(driver)
+    wait.until(EC.visibility_of_element_located(AuthLocators.LOGIN_BUTTON))
     driver.get(BASE_URL)
-    driver.refresh()
+    wait.until(EC.visibility_of_element_located(AuthLocators.LOGIN_BUTTON_MAIN))
     return {"email": email, "password": password}

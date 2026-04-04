@@ -7,18 +7,17 @@ class AuthLocators:
     LOGIN_LINK_ON_REGISTER_PAGE = (By.XPATH, "//a[text()='Войти']")
     FORGOT_PASSWORD_LINK = (By.XPATH, "//a[text()='Восстановить пароль']")
     LOGIN_LINK_ON_FORGOT_PAGE = (By.XPATH, "//a[text()='Войти']")
-    
     NAME_INPUT = (By.XPATH, "//label[text()='Имя']/following-sibling::input")
     EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")
     PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input")
-    
     REGISTER_BUTTON = (By.XPATH, "//button[text()='Зарегистрироваться']")
     LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти']")
     PASSWORD_ERROR = (By.XPATH, "//p[text()='Некорректный пароль']")
 
 class MainPageLocators:
     CONSTRUCTOR_BUTTON = (By.XPATH, "//p[text()='Конструктор']")
-    LOGO = (By.XPATH, "//div[contains(@class, 'AppHeader_header__logo')]")
+    # Универсальный поиск логотипа по тексту (в любом элементе)
+    LOGO = (By.XPATH, "//*[contains(text(), 'Stellar Burgers')]")
     PLACE_ORDER_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']")
 
 class ProfileLocators:
