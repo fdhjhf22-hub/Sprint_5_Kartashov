@@ -1,6 +1,5 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 from locators import AuthLocators
 from generators import generate_name, generate_email, generate_password
 from conftest import remove_overlay, js_click
@@ -32,12 +31,8 @@ class TestRegistration:
         driver.find_element(*AuthLocators.EMAIL_INPUT).send_keys(generate_email())
         password_input = driver.find_element(*AuthLocators.PASSWORD_INPUT)
         password_input.send_keys("123")
-        # Потеря фокуса с поля пароля (вызывает проверку)
-        password_input.click()
-        driver.find_element(*AuthLocators.NAME_INPUT).click()
-        # Ожидание сообщения об ошибке (с запасным локатором)
-        try:
-            error = wait.until(EC.visibility_of_element_located(AuthLocators.PASSWORD_ERROR))
-        except:
-            error = wait.until(EC.visibility_of_element_located((By.XPATH, "//p[contains(text(), 'Некорректный')]")))
+        # Вызываем потерю фокуса, чтобы сообщение об ошибке появилось
+        driver.execute_script("arguments[0].blur();", password_input)
+        # Ожидаем появление сообщения об ошибке (локатор из файла)
+        error = wait.until(EC.visibility_of_element_located(AuthLocators.PASSWORD_ERROR))
         assert error.is_displayed()

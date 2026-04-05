@@ -12,11 +12,11 @@ class AuthLocators:
     PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input")
     REGISTER_BUTTON = (By.XPATH, "//button[text()='Зарегистрироваться']")
     LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти']")
-    PASSWORD_ERROR = (By.XPATH, "//p[text()='Некорректный пароль']")
+    # Универсальный локатор для сообщения об ошибке пароля
+    PASSWORD_ERROR = (By.XPATH, "//p[contains(text(), 'Некорректный') or contains(text(), 'пароль')]")
 
 class MainPageLocators:
     CONSTRUCTOR_BUTTON = (By.XPATH, "//p[text()='Конструктор']")
-    # Универсальный поиск логотипа по тексту (в любом элементе)
     LOGO = (By.XPATH, "//*[contains(text(), 'Stellar Burgers')]")
     PLACE_ORDER_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']")
 

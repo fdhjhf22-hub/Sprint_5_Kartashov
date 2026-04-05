@@ -8,7 +8,12 @@ from selenium.webdriver.common.by import By
 from locators import AuthLocators
 from generators import generate_email, generate_password, generate_name
 from urls import BASE_URL
-import os
+
+try:
+    from webdriver_manager.firefox import GeckoDriverManager
+    USE_WEBDRIVER_MANAGER = True
+except ImportError:
+    USE_WEBDRIVER_MANAGER = False
 
 def remove_overlay(driver):
     try:
@@ -26,15 +31,11 @@ def js_click(driver, element):
 
 @pytest.fixture(scope="function")
 def driver():
-    # Используем webdriver-manager для автоматического управления драйвером
-    try:
-        from webdriver_manager.firefox import GeckoDriverManager
+    if USE_WEBDRIVER_MANAGER:
         service = Service(GeckoDriverManager().install())
-    except ImportError:
-        # fallback: предполагаем, что geckodriver.exe лежит в корне проекта
+    else:
         service = Service("./geckodriver.exe")
     options = Options()
-    # Не указываем binary_location – Selenium сам найдёт Firefox в системе
     driver = webdriver.Firefox(service=service, options=options)
     driver.maximize_window()
     driver.get(BASE_URL)
