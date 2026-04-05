@@ -1,4 +1,4 @@
-# Проект автотестов для Stellar Burgers
+# Проект автотестов для Stellar Burgers (Firefox)
 
 ## Описание
 UI-тесты для сайта Stellar Burgers. Проверяются: регистрация, вход, личный кабинет, конструктор, выход.
@@ -7,10 +7,8 @@ UI-тесты для сайта Stellar Burgers. Проверяются: рег�
 - Python 3.9+
 - Selenium WebDriver
 - pytest
-- Firefox + geckodriver
+- Firefox + geckodriver (автоматически через webdriver-manager)
 
 ## Запуск
-1. Установить зависимости: `pip install selenium pytest`
-2. Убедиться, что geckodriver.exe лежит в корне проекта
-3. Запустить тесты: `pytest -v tests/`# Sprint_5
-# Sprint_5_Kartashov
+1. Установить зависимости: `pip install selenium pytest webdriver-manager`
+2. Запустить тесты: `pytest -v tests/`
